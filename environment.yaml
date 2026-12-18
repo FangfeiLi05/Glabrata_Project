@@ -1,0 +1,23 @@
+name: project-glabrata
+
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+
+dependencies:
+  - python=3.12
+  - bowtie2
+  - samtools
+  - ipykernel
+  - biopython
+  - python-levenshtein
+  - numpy
+  - pandas
+  - scipy
+  - matplotlib
+  - pyyaml
+  - pysam
+  - multiprocess
+  - tqdm
+  - pip

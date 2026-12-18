@@ -1,0 +1,179 @@
+forward_primer_options:
+  Fos1: T
+  Fos2: TCGTT
+  Fos3: CTTAT
+  Fos4: GCCGTT
+  Fos5: ATGATT
+  Fos6: ACTGCTT
+  Fos7: CGTTGAT
+  Fos8: CAGCAGT
+  Fos9: TTCAGCT
+  Fos10: GTAACCT
+
+# Reverse-complementary; newly added start from Ros7–Ros13
+reverse_primer_options:
+  Ros1: A
+  Ros2: ACT
+  Ros3: ATAAG
+  Ros4: AGTC
+  Ros5: ATGT
+  Ros6: ACGTG
+  Ros7: ACTTGC
+  Ros8: AGAAAC
+  Ros9: ACTGTG
+  Ros10: ATCGTA
+  Ros11: AGACTA
+  Ros12: ATGATT
+  Ros13: TTGCCT
+  
+
+seq_of_pool:
+  A02: TGGAGAAACGGGTTTCGATTTATATA
+  A03: TAGAGAATGCGATTGGTGTTTTCAAA
+  A04: AAGACAATCCAGTTTACTATTGAGAA
+  A06: TCGAGAATGGTATTACAGTTTGTCAA
+  A07: GAACCAACTCAATTCCGAATTCACAC
+  A08: CTTAAAACAGGCTTTCCTGTTACTTA
+  B10: CCGTAAATCGCCTTCGACATTAAGTT
+  B12: TCAGCAATGCCGTTACTCGTTGAAAT
+  B01: ATTGCAACGTAATTTCGTTTTCGGGA
+  B02: CATTCAAAGAAGTTTGACATTTGGCA
+  B03: TTACCAAACAAGTTGCTCCTTTAAAA
+  B05: GGATGAAGTAGTTTGTCGTTTATGGC
+  B06: GCTCAAATAGAATTACGGATTATCCT
+  B07: AATACAAGACGCTTCGCCATTACACT
+  B08: AGTACAATAGGTTTACCAATTACATC
+  C10: TCGAAAATAGCATTAACGATTAAGCA
+  C12: AAGATAACGATATTCTGACTTGAGAC
+  C01: ACGGAAATACCGTTTGTGGTTACACT
+  C03: GCGTAAAGGCGTTTGATAATTTAACA
+  C04: TTATTAACCGATTTGGAATTTCTACC
+  C05: CCATAAATTCGATTCGAGGTTTTGAA
+  C06: CCACGAATTGACTTGCCACTTATTAG
+  C09: GGCCGAATCTAGTTGTTTATTGAAAC
+  D12: GGTGTAACTACATTGCAGGTTAAAAC
+  D01: TACTCAAGCAAGTTCATAATTACTAC
+  D02: TGGTAAATCTGTTTAGAGATTATGGG
+  D06: ACCATAAGACCGTTCTGTATTCACAC
+
+
+info_of_condition:
+  - condition_label: control_untreated
+    treatment: untreated
+    concentration_ug_per_ml: null
+    lineage_pool: B12
+
+  - condition_label: control_DMSO
+    treatment: DMSO
+    concentration_ug_per_ml: null
+    lineage_pool: A06
+
+  - condition_label: 5-FC_c1
+    treatment: "5-fluorocytosine (flucytosine)"
+    concentration_ug_per_ml: 0.01
+    lineage_pool: C05
+
+  - condition_label: 5-FC_c2
+    treatment: "5-fluorocytosine (flucytosine)"
+    concentration_ug_per_ml: 0.03
+    lineage_pool: C09
+
+  - condition_label: 5-FC_c3
+    treatment: "5-fluorocytosine (flucytosine)"
+    concentration_ug_per_ml: 0.06
+    lineage_pool: D06
+
+  - condition_label: 5-FC_c4
+    treatment: "5-fluorocytosine (flucytosine)"
+    concentration_ug_per_ml: 25
+    lineage_pool: D12
+    
+  - condition_label: FLZ_c1
+    treatment: fluconazole
+    concentration_ug_per_ml: 4
+    lineage_pool: B05
+
+  - condition_label: FLZ_c2
+    treatment: fluconazole
+    concentration_ug_per_ml: 8
+    lineage_pool: B06
+
+  - condition_label: FLZ_c3
+    treatment: fluconazole
+    concentration_ug_per_ml: 40
+    lineage_pool: B07
+
+  - condition_label: AmB_c1
+    treatment: amphotericin B
+    concentration_ug_per_ml: 0.0313
+    lineage_pool: A07
+
+  - condition_label: AmB_c2
+    treatment: amphotericin B
+    concentration_ug_per_ml: 0.125
+    lineage_pool: A02
+
+  - condition_label: AmB_c3
+    treatment: amphotericin B
+    concentration_ug_per_ml: 0.5
+    lineage_pool: A04
+
+  - condition_label: Casp_c1
+    treatment: caspofungin
+    concentration_ug_per_ml: 0.04
+    lineage_pool: C04
+
+  - condition_label: Casp_c2
+    treatment: caspofungin
+    concentration_ug_per_ml: 0.05
+    lineage_pool: C06
+
+  - condition_label: Casp_c3
+    treatment: caspofungin
+    concentration_ug_per_ml: 0.06
+    lineage_pool: C10
+
+  - condition_label: Casp_c4
+    treatment: caspofungin
+    concentration_ug_per_ml: 1
+    lineage_pool: C12
+
+
+sample_info:
+  control_untreated:
+    r1:
+      t0: [2012404_Katja, Fos1-Ros1, control_untreated_t0]
+      t16: [2012404_Katja, Fos2-Ros3, control_untreated_r1_t16]
+      #t40: [2012404_Katja, Fos2-Ros6, control_untreated_r1_t40]
+      # bad, low correlation (seems belongs to t40_r2), corr(r1_t40, r1_t56) < corr(r1_t40, r2_t56) < corr(r1_t40, r2_t48)
+      t56: [2012406_Katja, Fos4-Ros1, control_untreated_r1_t56]
+      #t64: [2012406_Katja, Fos6-Ros1, control_untreated_r1_t64] # bad, low correlation
+      t72: [2012406_Katja, Fos8-Ros1, control_untreated_r1_t72]
+      t80: [2012406_Katja, Fos2-Ros2, control_untreated_r1_t80]
+      t88: [2012406_Katja, Fos4-Ros2, control_untreated_r1_t88]
+      t96: [2012406_Katja, Fos6-Ros2, control_untreated_r1_t96]
+      t104: [2012406_Katja, Fos8-Ros2, control_untreated_r1_t104]
+      t112: [2012406_Katja, Fos2-Ros3, control_untreated_r1_t112]
+      t120: [2012406_Katja, Fos4-Ros3, control_untreated_r1_t120]
+      t128: [2012406_Katja, Fos6-Ros3, control_untreated_r1_t128]
+      t136: [2012406_Katja, Fos8-Ros3, control_untreated_r1_t136]
+      t144: [2012406_Katja, Fos2-Ros4, control_untreated_r1_t144]
+      t152: [2012406_Katja, Fos4-Ros4, control_untreated_r1_t152]
+      t160: [2012406_Katja, Fos6-Ros4, control_untreated_r1_t160]
+    r2:
+      t0: [2012404_Katja, Fos1-Ros1, control_untreated_t0]
+      t8: [2012404_Katja, Fos7-Ros2, control_untreated_r2_t8]
+      t40: [2012404_Katja, Fos7-Ros6, control_untreated_r2_t40]
+      t48: [2012406_Katja, Fos3-Ros1, control_untreated_r2_t48]
+      t56: [2012406_Katja, Fos5-Ros1, control_untreated_r2_t56]
+      t64: [2012406_Katja, Fos7-Ros1, control_untreated_r2_t64]
+      t72: [2012406_Katja, Fos9-Ros1, control_untreated_r2_t72]
+      t88: [2012406_Katja, Fos5-Ros2, control_untreated_r2_t88]
+      t96: [2012406_Katja, Fos7-Ros2, control_untreated_r2_t96]
+      t104: [2012406_Katja, Fos9-Ros2, control_untreated_r2_t104]
+      t112: [2012406_Katja, Fos3-Ros3, control_untreated_r2_t112]
+      #t120: [2012406_Katja, Fos5-Ros3, control_untreated_r2_t120] # bad, low correlation
+      #t128: [2012406_Katja, Fos7-Ros3, control_untreated_r2_t128] # bad, low correlation
+      t136: [2012406_Katja, Fos9-Ros3, control_untreated_r2_t136]
+      #t144: [2012406_Katja, Fos3-Ros4, control_untreated_r2_t144] # bad, low correlation
+      t152: [2012406_Katja, Fos5-Ros4, control_untreated_r2_t152]
