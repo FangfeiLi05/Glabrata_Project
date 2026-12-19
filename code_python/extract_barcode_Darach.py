@@ -165,7 +165,6 @@ def extract_barcode_Darach(
     r1_barcode_pattern = make_barcode_pattern(r1_reference_barcode)
     r2_barcode_pattern = make_barcode_pattern(r2_reference_barcode)
 
-    output_dir_path.mkdir(parents=True, exist_ok=True)
     r1_csv_path = output_dir_path / "extracted_r1.csv"
     r2_csv_path = output_dir_path / "extracted_r2.csv"
 
@@ -195,7 +194,6 @@ def extract_barcode_Darach(
     r2_distance_cache = {}
 
     rng = random.Random(random_seed)
-    start_time = time.perf_counter()
 
     header = [
         "line_number",
@@ -204,6 +202,9 @@ def extract_barcode_Darach(
         "levenshtein_distance",
         "primer_match",
     ]
+
+    output_dir_path.mkdir(parents=True, exist_ok=True)
+    start_time = time.perf_counter()
 
     print("Extracting barcode from bam ...")
     with (

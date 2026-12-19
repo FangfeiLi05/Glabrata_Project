@@ -5,6 +5,7 @@ import time
 from contextlib import ExitStack
 from itertools import zip_longest
 from pathlib import Path
+import shutil
 
 
 def cluster_barcode(
@@ -17,30 +18,21 @@ def cluster_barcode(
     bartender_cluster_size_threshold = 1,
     bartender_cluster_merging_threshold = -1,
     bartender_thread_number = 8,
-    bartender_dir_path = "/Users/li/bartender-1.1",
 ):
     """
     Assign barcodes to primer pairs and cluster them with Bartender.
-
-    To install:
-    conda activate project-glabrata
-    git clone https://github.com/LaoZZZZZ/bartender-1.1.git
-    cd bartender-1.1
-    make all
-    sudo make install
     """
     r1_csv_path = Path(r1_csv_path)
     r2_csv_path = Path(r2_csv_path)
     output_dir_path = Path(output_dir_path)
-    bartender_dir_path = Path(bartender_dir_path)
+    
+    bartender_single_com = shutil.which("bartender_single_com")
+    if bartender_single_com is None:
+        raise FileNotFoundError("Bartender executable not found in PATH")
 
     for path in (r1_csv_path, r2_csv_path):
         if not path.is_file():
             raise FileNotFoundError(f"Input file not found: {path}")
-
-    bartender_single_com = bartender_dir_path / "bartender_single_com"
-    if not bartender_single_com.is_file():
-        raise FileNotFoundError(f"Bartender executable not found: {bartender_single_com}")
 
     if not primer_pair_options:
         raise ValueError("Primer pair options must be nonempty")
@@ -49,19 +41,17 @@ def cluster_barcode(
         raise ValueError("cluster_option must be 'both', 'r1', or 'r2'")
 
     pair_options = [pair for pair in primer_pair_options]
-
-    output_dir_path.mkdir(parents=True, exist_ok=True)
     pair_csv_paths = {
         pair: output_dir_path / f"bartender_input_{pair}.csv"
         for pair in pair_options
     }
-
-    raw_count = 0
     assigned_counts = {pair: 0 for pair in pair_options}
+    raw_count = 0
+
+    output_dir_path.mkdir(parents=True, exist_ok=True)
     start_time = time.perf_counter()
 
     print("Assigning barcodes to primer pairs ...")
-
     with ExitStack() as stack:
         r1_file = stack.enter_context(
             open(r1_csv_path, "r", newline="")
@@ -154,7 +144,7 @@ def cluster_barcode(
         with open(log_txt_path, "w") as log_file:
             subprocess.run(
                 [
-                    str(bartender_single_com),
+                    bartender_single_com,
                     "-f", str(pair_csv_path),
                     "-o", str(output_prefix_path),
                     "-c", str(bartender_cluster_size_threshold),

@@ -1,8 +1,9 @@
+import pandas as pd
 import os
 import subprocess
 import time
 from pathlib import Path
-import pandas as pd
+import shutil
 
 
 def combine_timepoint(
@@ -14,7 +15,6 @@ def combine_timepoint(
     timepoint_number_threshold = 2,
     include_sequences = None,
     bartender_cluster_size_threshold = 4,
-    bartender_dir_path = "/Users/li/bartender-1.1",
 ):
     """
     Combine timepoints using bartender combiner, 
@@ -25,27 +25,23 @@ def combine_timepoint(
     """
     input_dir_path = Path(input_dir_path)
     output_dir_path = Path(output_dir_path)
-    bartender_dir_path = Path(bartender_dir_path)
 
-    bartender_combiner_com = bartender_dir_path / "bartender_combiner_com"
-    if not bartender_combiner_com.is_file():
-        raise FileNotFoundError(
-            f"Bartender executable not found: {bartender_combiner_com}"
-        )
+    bartender_combiner_com = shutil.which("bartender_combiner_com")
+    if bartender_combiner_com is None:
+        raise FileNotFoundError("Bartender executable not found in PATH")
 
     if read_frequency_threshold < 0:
         raise ValueError("read_frequency_threshold must be nonnegative")
     if timepoint_number_threshold < 1:
         raise ValueError("timepoint_number_threshold must be at least 1")
 
-    output_dir_path.mkdir(parents=True, exist_ok=True)
-
     env = os.environ.copy()
     env["PATH"] = f"{bartender_dir_path}{os.pathsep}{env.get('PATH', '')}"
 
+    output_dir_path.mkdir(parents=True, exist_ok=True)
     start_time = time.perf_counter()
-    print("Combining time points using Bartender ...")
 
+    print("Combining time points using Bartender ...")
     lineage_csv_paths = []
     counts = {}
 
@@ -78,7 +74,7 @@ def combine_timepoint(
         with open(log_txt_path, "w") as log_file:
             subprocess.run(
                 [
-                    str(bartender_combiner_com),
+                    bartender_combiner_com,
                     "-f", ",".join(inputs),
                     "-o", str(output_prefix_path),
                     "-c", str(bartender_cluster_size_threshold),

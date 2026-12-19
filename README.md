@@ -1,15 +1,19 @@
-### Step 1: Project directory structure
+# Glabrata Project
+
+## 1. Project Structure
 
 The project is organized into the following directories and files:
 
-```
+```bash
 project_root/
-├── config_project/                # Experimental configuration files (stored in Google Drive)
-├── config_python/                 # Experimental configurations required by Python analysis
-│   ├── reference_sequence.fasta        # Bowtie2 reference sequence
-│   ├── reference_sequence_Darach.fasta # Bowtie2 reference sequence for Darach's dataset
-│   ├── config.yaml                     # Experimental configuration
-│   └── config_Darach.yaml              # Experimental configuration for Darach's dataset
+├── config_project/                # Experimental configuration files (Google Drive)
+│
+├── config_python/                 # configurations required for Python analysis
+│   ├── reference_sequence.fasta
+│   ├── reference_sequence_Darach.fasta
+│   ├── config.yaml
+│   └── config_Darach.yaml
+│
 ├── code_python/                   # Python scripts
 │   ├── fitmut/                    # Mutation estimation pipeline
 │   │   ├── fitmut2_methods.py
@@ -25,7 +29,8 @@ project_root/
 │   ├── plot_lineage_trajectory_with_mutation.py
 │   ├── index_of_zero.py
 │   └── file_hash.py
-├── code_jupyter-notebook/         # Jupyter notebooks
+│
+├── code_jupyter-notebook/         # Jupyter Notebooks
 │   ├── step0_preparation.ipynb
 │   ├── step1_align_paired_reads.ipynb
 │   ├── step2_extract_barcode_from_bam.ipynb
@@ -34,22 +39,26 @@ project_root/
 │   ├── step4_combine_timepoint_to_lineage.ipynb
 │   ├── step5_estimate_mutation.ipynb
 │   └── step6_plot_figure.ipynb
-├── data_raw/                      # Raw sequencing data (stored in Google Drive)
-├── data_processed/                # Processed intermediate data (stored in Google Drive)
-├── result_data/                   # Analysis output data (stored in Google Drive)
-├── result_figures/                # Generated figures and plots (stored in Google Drive)
+│
+├── data_raw/                      # Raw sequencing data (Google Drive; required input)
+├── data_processed/                # Intermediate processed data (Google Drive; generated during analysis)
+├── result_data/                   # Analysis output data (Google Drive; generated during analysis)
+├── result_figures/                # Generated figures and plots (Google Drive; generated during analysis)
+│
 └── environment.yaml               # Conda environment specification
 ```
 
-**Note**: Directories marked as (Google Drive) are stored in Google Drive rather than locally in the project root directory.
+**Note**:  All directories marked as `Google Drive` are stored in Google Drive rather than locally in the project root directory. Before running the analysis, download the `data_raw/` directory from Google Drive and place it in its corresponding location within the local project root directory. The `data_processed/`, `result_data/`, and `result_figures/` directories will be generated automatically during the analysis.
 
+## 2. Installation and Environment Setup
 
-### Step 2: Install Miniconda
+The following steps are required only once when setting up the project on a new computer.
+
+### Step 1: Install Miniconda
 
 Download and install Miniconda from the [official website](https://www.anaconda.com/docs/getting-started/concepts/anaconda-or-miniconda).
 
-
-### Step 3. Install JupyterLab and nb_conda_kernels (one-time setup)
+### Step 2. Install JupyterLab and nb_conda_kernels
 
 Open a Terminal and run:
 
@@ -63,14 +72,15 @@ conda install -c conda-forge jupyterlab nb_conda_kernels
 
 **Note**:
 
-- This step only needs to be performed once in the base Conda environment.
+- This installation is required only once in the base Conda environment.
 
-- `jupyterlab`: Installs JupyterLab, which provides the interface for creating and running Jupyter notebooks.
+- `jupyterlab` provides the interface for running Jupyter Notebooks.
 
-- `nb_conda_kernels`: Allows JupyterLab to discover other Conda environments and make them available as notebook kernels. This lets you run notebooks using the Python environment associated with each project without manually activating that environment in the Terminal.
+- `nb_conda_kernels` allows JupyterLab to detect and use other Conda environments as notebook kernels.
 
+This setup allows you to select the project-specific Python environment directly within JupyterLab without manually activating it in the Terminal.
 
-### Step 4. Create a Conda environment from the provided YAML file
+### Step 3. Create the Project Conda Environment
 
 In the Terminal, navigate to the project root directory and run:
 
@@ -82,60 +92,109 @@ cd <project_root>
 conda env create -f environment.yaml
 ```
 
-**Important**:
+The environment will be named `project-glabrata`, as specified in `environment.yaml`.
 
-- Replace <project_root> with the actual path to your project root directory.
-
-- The Conda environment will be named `project-glabrata`, as specified in `environment.yaml`.
-
-**Note**: To verify that the environment was created successfully, run:
+**Verify the installation**:
 
 ```bash
 conda env list
 ```
 
+The project-glabrata environment should appear in the list.
 
-### Step 5. Launch and run Jupyter Notebook
+**Important**: Replace <project_root> with the actual path to your project root directory.
 
-In the Terminal, navigate to the Jupyter notebook directory inside your project root directory and run
+**Useful Conda commands**:
 
 ```bash
-# Navigate to the Jupyter notebook directory
+# Update the existing project environment
+conda env update -n project-glabrata -f environment.yaml
+
+# Activate the project environment
+conda activate project-glabrata
+
+# Return to the base environment
+conda activate base
+
+# Remove the project environment
+conda env remove -n project-glabrata
+```
+
+### Step 4: Install Bartender
+
+Bartender is required for barcode clustering and combining barcode counts across timepoints.
+
+Open a Terminal and navigate to your home directory before running the following commands:
+
+```
+# Activate the project environment
+conda activate project-glabrata
+
+# Download Bartender
+git clone https://github.com/LaoZZZZZ/bartender-1.1.git
+
+# Navigate to the Bartender directory
+cd bartender-1.1
+
+# Compile and install Bartender
+make all
+sudo make install
+```
+
+Refer to the [Bartender 1.1 GitHub repository](https://github.com/LaoZZZZZ/bartender-1.1) for installation details and usage instructions.
+
+**Verify the installation**:
+
+```bash
+which bartender_single_com
+which bartender_combiner_com
+```
+
+Both commands should return the paths to their respective executables.
+
+## 3. Analysis Workflow
+
+The analysis is performed using Jupyter Notebooks, which should generally be executed sequentially. Ensure that each step completes successfully before proceeding to the next.
+
+### Step 1. Prepare the Project Directory
+
+Before starting the analysis:
+
+- Ensure that the `data_raw/` directory has been downloaded from Google Drive and placed in its corresponding location within the local project root directory.
+
+- In the notebooks, replace `<root_dir_path>` with the actual path to the local project root directory wherever it appears.
+
+
+### Step 2. Launch Jupyter Notebook
+
+Open a Terminal and navigate to the notebook directory:
+
+```bash
+# Navigate to the Jupyter Notebook directory
 cd <project_root>/code_jupyter-notebook
 
 # Launch Jupyter Notebook
 jupyter notebook
 ```
 
-**Important**:
+Once Jupyter Notebook opens in your browser, select `project-glabrata` as the notebook kernel.
 
-- Once Jupyter Notebook opens in your browser, select `project-glabrata` as the notebook kernel.
+### Step 3. Run the Jupyter Notebooks
 
-- Before running the notebooks, replace `<root_dir_path>` in each notebook with the actual path to your project root directory.
+Run the notebooks in the following order.
 
-- Before starting the analysis, ensure that all required directories and files stored in Google Drive are downloaded and placed in their corresponding locations within your local project root directory.
+- `step0_preparation.ipynb`: Calculate and verify the file hashes of raw FASTQ files to check data integrity.
 
+- `step1_align_paired_reads.ipynb`: Align paired-end FASTQ reads to the reference sequence using Bowtie2.
 
-### Step 6. Jupyter notebook analysis workflow
+- `step2_extract_barcode_from_bam.ipynb`: Extract two barcodes and two multitags from paired-end reads. Each read corresponds to one barcode and one multitag.
 
-Run the notebooks in the following order. Ensure that each step completes successfully before proceeding to the next.
+- `step3_cluster_barcode_into_count.ipynb`: Cluster barcodes within each primer-pair option using Bartender and generate barcode count data.
 
-- `step0_preparation.ipynb`: Check the file hash of each raw FASTQ file to verify data integrity.
+- `step3s_run_data_Darach.ipynb`: a dataset-specific workflow for processing Darach's data. It performs the alignment, barcode extraction, and barcode clustering steps (Steps 1–3) using Darach's reference sequence and experimental configuration.
 
-- `step1_align_paired_reads.ipynb`: Align paired-end FASTQ reads using Bowtie2.
+- `step4_combine_timepoint_to_lineage.ipynb`: Combine barcode counts across timepoints to generate lineage trajectories, then filter out low-quality lineages.
 
-- `step2_extract_barcode_from_bam.ipynb`: Extract two barcodes and two multitags from paired-end reads, with each read corresponding to one barcode and one multitag.
+- `step5_estimate_mutation.ipynb`: Identify mutations and estimate their corresponding coefficients (i.e., fitness effects and occurrence tsime).
 
-- `step3_cluster_barcode_into_count.ipynb`: Cluster barcodes within each primer pair option using Bartender.
-
-- `step3s_run_data_Darach.ipynb`: Run Steps 1–3 for Darach's dataset. Note that the reference sequence will be different.
-
-- `step4_combine_timepoint_to_lineage.ipynb`: Combine timepoints using Bartender to generate lineage trajectories representing read counts over time, then filter out low-quality lineages.
-
-- `step5_estimate_mutation.ipynb`: Identify mutations and estimate their corresponding coefficients (i.e., fitness effects and times of occurrence).
-
-- `step6_plot_figure.ipynb`: Generate plots for each condition and replicate, including:
-
-  - Read-frequency entropy.
-
-  - Lineage trajectories representing read frequencies over time.
+- `step6_plot_figure.ipynb`: Generate figures for each experimental condition and replicate.

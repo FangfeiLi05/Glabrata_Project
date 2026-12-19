@@ -3,6 +3,7 @@ import shutil
 import subprocess
 import time
 from pathlib import Path
+import shutil
 
 
 def align_paired_reads(
@@ -11,8 +12,6 @@ def align_paired_reads(
     reference_fasta_path,
     output_dir_path,
     bowtie2_thread_number = 8,
-    bowtie2_dir_path = "/opt/miniconda3/envs/project-glabrata/bin",
-    samtools_dir_path = "/opt/miniconda3/envs/project-glabrata/bin",
 ):
     """
     Build a Bowtie2 index and align paired-end FASTQ reads.
@@ -45,9 +44,30 @@ def align_paired_reads(
     r2_fastq_path = Path(r2_fastq_path)
     reference_fasta_path = Path(reference_fasta_path)
     output_dir_path = Path(output_dir_path)
-    bowtie2_dir_path = Path(bowtie2_dir_path)
-    samtools_dir_path  = Path(samtools_dir_path)
     
+    # Bowtie2: build reference index
+    bowtie2_build = shutil.which("bowtie2-build")
+
+    # Bowtie2: perform sequence alignment
+    bowtie2 = shutil.which("bowtie2")
+
+    # Samtools: convert SAM files to BAM files
+    samtools = shutil.which("samtools")
+
+    # Check executable availability
+    executables = {
+        "bowtie2-build": bowtie2_build,
+        "bowtie2": bowtie2,
+        "samtools": samtools,
+    }
+
+    for name, executable in executables.items():
+        if executable is None:
+            raise FileNotFoundError(
+                f"{name} executable not found in PATH. "
+                "Please install it or activate the appropriate Conda environment."
+            )
+
     for path in (
         r1_fastq_path,
         r2_fastq_path,
@@ -56,32 +76,18 @@ def align_paired_reads(
         if not path.is_file():
             raise FileNotFoundError(f"Input file not found: {path}")
 
-    # bowtie2-build creates six index files from the reference FASTA.
-    bowtie2_build = bowtie2_dir_path / "bowtie2-build"
-    # Bowtie2 uses these index files for alignment.
-    bowtie2 = bowtie2_dir_path / "bowtie2"
-
-    # Convert sam file to bam file.
-    samtools = samtools_dir_path / "samtools"
-
-    for executable in (bowtie2_build, bowtie2):
-        if not executable.is_file():
-            raise FileNotFoundError(f"Bowtie2 executable not found: {executable}")
-
-    if not samtools.is_file():
-        raise FileNotFoundError(f"samtools executable not found: {samtools}")
-
     output_dir_path.mkdir(parents=True, exist_ok=True)
     index_prefix_path = output_dir_path / "ref_bowtie"
     paired_sam_path = output_dir_path / "aligned_pairs.sam"
     paired_bam_path = output_dir_path / "aligned_pairs.bam"
 
+    output_dir_path.mkdir(parents=True, exist_ok=True)
     start_time = time.perf_counter()
 
     print("Building Bowtie2 index ...")
     subprocess.run(
         [
-            str(bowtie2_build),
+            bowtie2_build,
             "-q",
             "-f",
             str(reference_fasta_path),
@@ -95,7 +101,7 @@ def align_paired_reads(
     with open(log_txt_path, "w") as log_file:
         subprocess.run(
             [
-                str(bowtie2),
+                bowtie2,
                 "-x", str(index_prefix_path),
                 "-1", str(r1_fastq_path),
                 "-2", str(r2_fastq_path),
@@ -115,7 +121,7 @@ def align_paired_reads(
     print("Converting paired sam file to bam file ...")
     subprocess.run(
         [
-            str(samtools),
+            samtools,
             "view",
             "-b",
             "-o", str(paired_bam_path),
