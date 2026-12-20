@@ -158,12 +158,13 @@ The analysis is performed using Jupyter Notebooks, which should generally be exe
 
 ### Step 1. Prepare the Project Directory
 
-Before starting the analysis:
+Clone the Git repository to your local machine:
 
-- Ensure that the `data_raw/` directory has been downloaded from Google Drive and placed in its corresponding location within the local project root directory.
+```bash
+git clone https://github.com/FangfeiLi05/Glabrata_Project.git
+```
 
-- In the notebooks, replace `<root_dir_path>` with the actual path to the local project root directory wherever it appears.
-
+This creates a local directory named `Glabrata_Project`. Use this directory as your project root directory (`<project_root>`).
 
 ### Step 2. Launch Jupyter Notebook
 
@@ -180,6 +181,8 @@ jupyter notebook
 Once Jupyter Notebook opens in your browser, select `project-glabrata` as the notebook kernel.
 
 ### Step 3. Run the Jupyter Notebooks
+
+Before beginning the analysis, ensure that all instances of `<root_dir_path>` in the notebooks are replaced with the actual path to the local project root directory.
 
 Run the notebooks in the following order.
 
