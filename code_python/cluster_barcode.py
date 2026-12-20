@@ -131,9 +131,6 @@ def cluster_barcode(
             pair_csv_paths[pair].unlink(missing_ok=True)
 
     print("Clustering barcode using Bartender ...")
-    env = os.environ.copy()
-    env["PATH"] = (f"{bartender_dir_path}{os.pathsep}{env.get('PATH', '')}")
-
     for pair, pair_csv_path in pair_csv_paths.items():
         if assigned_counts[pair] == 0:
             continue
@@ -152,7 +149,6 @@ def cluster_barcode(
                     "-t", str(bartender_thread_number),
                 ],
                 check=True,
-                env=env,
                 stdout=log_file,
                 stderr=subprocess.STDOUT,
                 text=True,

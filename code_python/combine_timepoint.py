@@ -35,9 +35,6 @@ def combine_timepoint(
     if timepoint_number_threshold < 1:
         raise ValueError("timepoint_number_threshold must be at least 1")
 
-    env = os.environ.copy()
-    env["PATH"] = f"{bartender_dir_path}{os.pathsep}{env.get('PATH', '')}"
-
     output_dir_path.mkdir(parents=True, exist_ok=True)
     start_time = time.perf_counter()
 
@@ -80,7 +77,6 @@ def combine_timepoint(
                     "-c", str(bartender_cluster_size_threshold),
                 ],
                 check=True,
-                env=env,
                 stdout=log_file,
                 stderr=subprocess.STDOUT,
                 text=True,
